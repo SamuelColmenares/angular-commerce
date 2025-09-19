@@ -1,0 +1,33 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+  /* Colors */
+  --color-primary: #0d6efd;   /* Azul Bootstrap */
+  --color-secondary: #6c757d; /* Gris Bootstrap */
+  --color-tertiary: #198754;  /* Verde Bootstrap */
+
+  /* Fonts */
+  --font-main: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-titles: 'Georgia', 'Times New Roman', Times, serif;
+
+  /* Font Sizes */
+  --font-size-base: 16px;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.75rem;
+
+  /* Font Weights */
+  --font-weight-normal: 400;
+  --font-weight-bold: 700;
+}
+
+body {
+  font-family: var(--font-main);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-normal);
+  background-color: #f8f9fa;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-titles);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+}

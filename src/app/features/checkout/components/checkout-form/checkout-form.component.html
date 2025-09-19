@@ -1,0 +1,101 @@
+<div class="row">
+  <div class="col-md-8">
+    <h2 class="mb-3">Checkout - Reactive Form</h2>
+    <p class="text-muted">Este formulario utiliza Reactive Forms, ideal para validaciones complejas y pruebas unitarias.</p>
+
+    <form [formGroup]="checkoutForm" (ngSubmit)="onSubmit()" novalidate>
+      <!-- Shipping Details -->
+      <div formGroupName="shippingDetails" class="card mb-4 shadow-sm">
+        <div class="card-header">
+          <h4>Datos de Envío</h4>
+        </div>
+        <div class="card-body">
+          <!-- Full Name -->
+          <div class="mb-3">
+            <label for="fullName" class="form-label">Nombre Completo</label>
+            <input type="text" id="fullName" class="form-control" formControlName="fullName"
+                   [ngClass]="{ 'is-invalid': isSubmitted && shippingControls['fullName'].errors }">
+            <div *ngIf="isSubmitted && shippingControls['fullName'].errors" class="invalid-feedback">
+              <div *ngIf="shippingControls['fullName'].errors?.['required']">El nombre es requerido.</div>
+              <div *ngIf="shippingControls['fullName'].errors?.['minlength']">Debe tener al menos 5 caracteres.</div>
+            </div>
+          </div>
+          <!-- Address -->
+          <div class="mb-3">
+            <label for="address" class="form-label">Dirección</label>
+            <input type="text" id="address" class="form-control" formControlName="address"
+                   [ngClass]="{ 'is-invalid': isSubmitted && shippingControls['address'].errors }">
+            <div *ngIf="isSubmitted && shippingControls['address'].errors?.['required']" class="invalid-feedback">
+                La dirección es requerida.
+            </div>
+          </div>
+          <!-- City -->
+          <div class="mb-3">
+            <label for="city" class="form-label">Ciudad</label>
+            <input type="text" id="city" class="form-control" formControlName="city"
+                   [ngClass]="{ 'is-invalid': isSubmitted && shippingControls['city'].errors }">
+            <div *ngIf="isSubmitted && shippingControls['city'].errors?.['required']" class="invalid-feedback">
+                La ciudad es requerida.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Details -->
+      <div formGroupName="paymentDetails" class="card shadow-sm">
+        <div class="card-header">
+          <h4>Datos de Pago</h4>
+        </div>
+        <div class="card-body">
+          <!-- Cardholder Name -->
+          <div class="mb-3">
+              <label for="cardholderName" class="form-label">Nombre del Titular</label>
+              <input type="text" id="cardholderName" class="form-control" formControlName="cardholderName"
+                     [ngClass]="{ 'is-invalid': isSubmitted && paymentControls['cardholderName'].errors }">
+              <div *ngIf="isSubmitted && paymentControls['cardholderName'].errors?.['required']" class="invalid-feedback">
+                  El nombre del titular es requerido.
+              </div>
+          </div>
+          <!-- Card Number -->
+          <div class="mb-3">
+            <label for="cardNumber" class="form-label">Número de Tarjeta</label>
+            <input type="text" id="cardNumber" class="form-control" formControlName="cardNumber"
+                   [ngClass]="{ 'is-invalid': isSubmitted && paymentControls['cardNumber'].errors }">
+            <div *ngIf="isSubmitted && paymentControls['cardNumber'].errors" class="invalid-feedback">
+              <div *ngIf="paymentControls['cardNumber'].errors?.['required']">El número de tarjeta es requerido.</div>
+              <div *ngIf="paymentControls['cardNumber'].errors?.['pattern']">Debe ser un número de 16 dígitos.</div>
+            </div>
+          </div>
+          <!-- Expiry & CVV -->
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="expiryDate" class="form-label">Expiración (MM/YY)</label>
+              <input type="text" id="expiryDate" class="form-control" formControlName="expiryDate"
+                     [ngClass]="{ 'is-invalid': isSubmitted && paymentControls['expiryDate'].errors }">
+              <div *ngIf="isSubmitted && paymentControls['expiryDate'].errors" class="invalid-feedback">
+                  <div *ngIf="paymentControls['expiryDate'].errors?.['required']">La fecha es requerida.</div>
+                  <div *ngIf="paymentControls['expiryDate'].errors?.['pattern']">Formato inválido.</div>
+              </div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="cvv" class="form-label">CVV</label>
+              <input type="text" id="cvv" class="form-control" formControlName="cvv"
+                     [ngClass]="{ 'is-invalid': isSubmitted && paymentControls['cvv'].errors }">
+              <div *ngIf="isSubmitted && paymentControls['cvv'].errors" class="invalid-feedback">
+                  <div *ngIf="paymentControls['cvv'].errors?.['required']">El CVV es requerido.</div>
+                  <div *ngIf="paymentControls['cvv'].errors?.['pattern']">Debe tener 3 dígitos.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg mt-4 w-100">Pagar ahora</button>
+    </form>
+  </div>
+
+  <!-- Columna para el formulario de plantilla -->
+  <div class="col-md-4">
+    <app-contact-form></app-contact-form>
+  </div>
+</div>

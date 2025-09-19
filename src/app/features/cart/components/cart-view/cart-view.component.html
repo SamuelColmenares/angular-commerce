@@ -1,0 +1,67 @@
+<!-- La plantilla utiliza el pipe async dos veces: una para obtener la lista de items y otra para obtener el totalPrice. Esto simplifica enormemente el código, ya que Angular gestiona la suscripción y desuscripción por nosotros.
+
+Usamos *ngIf="(cartItems$ | async) as items" para esperar a que el Observable emita un valor.
+
+Dentro, un *ngIf="items.length > 0; else emptyCart" diferencia entre un carrito con productos y uno vacío.
+
+Mostramos los productos en una tabla de Bootstrap para una presentación limpia.
+
+El total se muestra en el <tfoot> de la tabla.
+
+Un botón con routerLink="/checkout" permite al usuario avanzar al siguiente paso del proceso de compra. -->
+
+<div class="container">
+  <h1 class="mb-4">Tu Carrito de Compras</h1>
+
+  <div *ngIf="(cartItems$ | async) as items; else loading">
+    <div *ngIf="items.length > 0; else emptyCart">
+      
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <table class="table table-striped align-middle">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 10%;">Imagen</th>
+                <th scope="col" style="width: 60%;">Producto</th>
+                <th scope="col" class="text-end" style="width: 30%;">Precio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of items">
+                <td>
+                  <img [src]="item.image" [alt]="item.title" class="img-fluid" style="max-height: 50px; object-fit: contain;">
+                </td>
+                <td>{{ item.title }}</td>
+                <td class="text-end fw-bold">{{ item.price | currency:'USD' }}</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr class="table-group-divider">
+                <td colspan="2" class="text-end fs-4"><strong>Total:</strong></td>
+                <td class="text-end fs-4">
+                  <strong>{{ (totalPrice$ | async) | currency:'USD' }}</strong>
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+      
+      <div class="d-flex justify-content-end mt-4">
+        <a routerLink="/checkout" class="btn btn-primary btn-lg">Proceder al Pago <i class="bi bi-arrow-right"></i></a>
+      </div>
+
+    </div>
+    
+    <ng-template #emptyCart>
+      <div class="alert alert-info text-center" role="alert">
+        <p class="fs-4">Tu carrito está vacío.</p>
+        <a routerLink="/products" class="btn btn-secondary">¡Empezar a comprar!</a>
+      </div>
+    </ng-template>
+  </div>
+  
+  <ng-template #loading>
+    <p>Cargando carrito...</p>
+  </ng-template>
+</div>
